@@ -11,14 +11,18 @@ Wenn das kein Grund ist, sich mit dem Thema Passwörter intensiver auseinanderzu
 
 # Passwörter, Passkeys, Hardware-Keys, 2FA
 * Allgemeines zu Passwörtern, Hashes (ganz kurz, der Begriff kommt aber oft in den Medien vor)
-* Vielleicht etwas zu Leaks und was das für mich bedeutet?
+* Vielleicht etwas zu Leaks und was das für mich bedeutet? Eigentlich ist jedes Passwort unsicher und man sollte sich darauf vorbereiten
 * Wie sollte ein Passwort aussehen?
 * Ein Passwort ist nicht genug? Hinweis auf 2FA bei Banken
-* Passkeys und Hardware-Keys erklären (für Laien)
+ erklären (für Laien)
 Es gibt Alternativen zu Passwörtern, aber ohne sie kommt man immer noch nicht aus.
 Da sie komplex sein müssen, bietet es sich an, Passwortmanager zu benutzen
 
 # Passwortmanager
+Passwörter sind immer unsicher und Angreifer benutzen immer mehr Tricks wo ein komplexes Passwort allein nicht hilft.
+Das bedeutet: Passkey, 2FA, aber selbst da gibt es Fälle. wo dieser Schutz ausgehebelt 
+Das bedeutet auch man sollte damit rechnen, daß ein Passwort geleaket wird
+
 * Erklären, warum man sie braucht und was sie können
     * Komplexe und eindeutige Passwörter kann man sich nicht merken
     * Füllen Passwörter und Passkeys auf Webseiten und in Apps aus
