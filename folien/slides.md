@@ -54,7 +54,7 @@ layout: two-cols-title
 
 
 <StickyNote color="amber-light" textAlign="left" width="180px" title="Prüfungsrelevant">
-Hashen ist langsam
+Hashen von Passwörtern ist langsam
 
 Hashing ist nicht umkehrbar
 </StickyNote>
@@ -73,6 +73,7 @@ Hashen:
 * Dienstleister speichern normalerweise nur eine Art Fingerabdruck des Passwortes
 * Und der Fingerabdruck sollte pro Dienstleister unterschiedlich sein
 * Bei den ersten zwei Punkten kann man sich aber nicht sicher sein
+* Nicht alle Hash-Algorithmen sind langsam, bei denen von Passwörtern ist es aber wichtig, um Brute-Force-Angriffe zu erschweren
 -->
 
 ---
@@ -100,7 +101,7 @@ Empfehlungen: NIST vs BSI bei Verwendung von Zahlen und Sonderzeichen
 
 Erratbar kann bedeuten: Geburtsdaten, Fußballverein, eigener Name
 
-BSI: Bundesamt für Informationstechnik, NIST ist die US-amerikanische Variante
+BSI: Bundesamt für Sicherheit in der Informationstechnik, NIST ist die US-amerikanische Variante
 
 Zeichenlänge: NIST empfiehlt 15 Zeichen, BSI macht es davon abhängig, ob ein Brute-Force-Angriff möglich ist
 -->
@@ -190,7 +191,7 @@ Der Passwortmanager des Ökosystems: Google, Microsoft oder Apple
 
 ## Contra
 * Oft Teil eines großen Ökosystems
-* Kein Zero Knowledge
+* Nicht immer Zero Knowledge
 * BSI fand bei Google Schwächen
 * Kein Open Source
 * Funktionen fehlen
@@ -205,7 +206,8 @@ Die meisten Ökosysteme bringen einen Passwortmanager mit.
 
 Ein Wechsel ist aber möglich, dadurch dass andere Anbieter Import-Funktionen anbieten. Ob Passkeys und TOTP migriert werden können ist schwierig. Und immerhin hat man schon mal seine Passwörter zentral gespeichert.
 
-Kein Zero-Knowledge 
+Zero-Knowledge: 
+
 
 Kompromiss aus Sicherheit und Komfort
 
@@ -224,14 +226,14 @@ layout: two-cols-title
 * Plugin-System
 * Viele Betriebssysteme werden unterstützt
 * Browser-Plugin
+* Autofill unter Android durch KeePassDX
 * Sehr flexibel nutzbar
 * Sehr viele Features: Passkey, TOTP, Passwortgenerator, Flags, SSH-Agent u. v. m.
+* Open Source
 ::right::
 # Contra
-* Keine App-Unterstützung
 * Keine native Mehrgeräteunterstützung
 * Einarbeitung nötig
-* Open Source
 
 
 <!--
@@ -257,10 +259,11 @@ layout: two-cols-title
 * Open Source
 * Annähernd Feature-Gleichstand
 * Beide nutzen Freemium-Modelle
+* Beide bieten Notfallzugriff und Family-Sharing an
 
 ::left::
 Bitwarden
-* Unterstützt digitalen Nachlass
+* Server zum Selbsthosten
 ::right::
 Proton Pass
 * Teil eines Ökosystems
@@ -275,7 +278,9 @@ Alle haben Stärken und Schwächen
 
 Siehe Beschreibung weiter oben
 
-Sind bequem und laut BSI auch sicher
+Sind bequem 
+
+Leider wurden sie nicht vom BSI getestet
 
 Teilweise auch Open Source, wobei die dahinterstehenden Firmen eventuell eine andere Vorstellung von Open Source haben als der CCC
 
@@ -284,7 +289,7 @@ Teilweise auch Open Source, wobei die dahinterstehenden Firmen eventuell eine an
 ---
 
 # Selber hosten
- Bitwarden bietet die Möglichkeit den Server selber zu hosten
+ Bitwarden bietet die Möglichkeit, den Server selber zu hosten
  * Es wird eine Installations-ID benötigt
  * Ohne Lizenz werden Premium-Funktionen nicht freigeschaltet 
  
@@ -309,11 +314,11 @@ Manchmal sind Details wichtig
 <!--
 Hinter vielen Passwortmanagern stecken Firmen: Trotzdem veröffentlichen sie den Sourcecode:
 Was bringt uns das:
-* Audits: Man vergewissert sich selber, dass ein Passwortmanager sicher ist und verifiziert Fehler. Das hat das BSI
+* Audits: Man vergewissert sich selber, dass ein Passwortmanager sicher ist und verifiziert Fehler.
 * Fork und Weiterführung: Wenn ein Projekt sich in eine Richtung entwickelt, die unvorteilhaft für einen ist, kann man das Projekt kopieren und mit Gleichgesinnten weiterführen: Das kommt oft vor, z. B. OpenBao und oft geht es bei einem Fork ruppig zu
 * Das geht aber nur bei einer geeigneten Open-Source-Lizenz
 * Die Lizenz beschreibt, was man mit dem Sourcecode machen darf und da gibt es sehr viele Varianten.
-* Die Lizenz kann man nutzen, um den Sourcecode zu veröffentlichen, so dass sich andere von der Sicherheit des eigenen Produkts überzeugen können, und gleichzeitig die Möglichkeit von Forks stark einzuschränken: Diese Möglichkeit nutzt Bitwarden
+* Die Lizenz kann man nutzen, um den Sourcecode zu veröffentlichen, so dass sich andere von der Sicherheit des eigenen Produkts überzeugen können, und gleichzeitig die Möglichkeit von Forks stark einzuschränken: Diese Möglichkeit nutzt Bitwarden für einige Firmenfunktionen
 
 
 Oft sind nicht alle Komponenten als Open Source freigegeben: Bitwarden: Client und Server, Proton Pass nur Client
@@ -350,6 +355,10 @@ Wenn diese Hürde genommen ist, hat ein Hacker Zugriff auf alle Passwörter
  * E-Mail-Konto zuerst umstellen, dann Banken, Versicherungen und Shops
  * Den Rest beim nächsten Login ändern 
 
+<!--
+Eventuell macht es Sinn auch mehrere Manager zu nutzen? KeePass und Bitwarden zum Beispiel
+
+-->
 
 ---
 layout: top-title
@@ -370,27 +379,27 @@ Ich denke, die Vorteile werden in den meisten Fällen überwiegen.
 -->
 
 ---
+layout: two-cols-title
+---
 
+::title::
 # Quellen und Links
 
-Passwortmanager
-https://proton.me/de/pass
-https://bitwarden.com/de-de/
-https://vaultwarden.com/
-https://keepassxc.org/
+::left::
+## Passwortmanager
+* [Proton Pass](https://proton.me/de/pass)
+* [Bitwarden](https://bitwarden.com/de-de/)
+* [Vaultwarden](https://github.com/dani-garcia/vaultwarden)
+* [KeePassXC](https://keepassxc.org/)
+* [KeePassDX (Android)](https://github.com/Kunzisoft/KeePassDX)
 
-BSI
-https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/DVS-Berichte/passwortmanager.pdf?__blob=publicationFile&v=4
-
-
-Diskussion über Bitwarden und Open-Source-Lizenzen
-https://opsily.com/blog/is-bitwarden-open-source
-
-Heise-Artikel
-https://www.heise.de/ratgeber/Fuenf-Open-Source-Passwortmanager-im-Vergleich-11172914.html?seite=all
-https://www.heise.de/news/BSI-prueft-Passwort-Manager-Einige-ermoeglichen-theoretisch-Herstellerzugriff-11108570.html
-https://www.heise.de/ratgeber/Passwortmanager-auch-ohne-Cloud-Als-Anfaenger-mit-KeePassXC-arbeiten-11529151.html
-
+::right::
+## Zum Nachlesen
+* [BSI: Untersuchung von Passwortmanagern](https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/DVS-Berichte/passwortmanager.pdf?__blob=publicationFile&v=4)
+* [heise: BSI prüft Passwort-Manager](https://www.heise.de/news/BSI-prueft-Passwort-Manager-Einige-ermoeglichen-theoretisch-Herstellerzugriff-11108570.html)
+* [heise: Fünf Open-Source-Passwortmanager im Vergleich](https://www.heise.de/ratgeber/Fuenf-Open-Source-Passwortmanager-im-Vergleich-11172914.html?seite=all) (Paywall)
+* [heise: Als Anfänger mit KeePassXC arbeiten](https://www.heise.de/ratgeber/Passwortmanager-auch-ohne-Cloud-Als-Anfaenger-mit-KeePassXC-arbeiten-11529151.html)
+* [Bitwarden und Open-Source-Lizenzen](https://opsily.com/blog/is-bitwarden-open-source)
 
 ---
 layout: two-cols-title
