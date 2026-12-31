@@ -56,6 +56,7 @@ Er bietet Unterstützung für Webseiten, Apps und Passkeys. Man ist im Google-Un
     * Synchronisation zwischen Geräten ist aber schwieriger
 * Selbst hosten: via Vaultwarden oder Bitwarden: Erwähne Open-Source-Diskussion und was sie für den Endnutzer bedeutet. Erwähne aber auch, dass man da wissen sollte, was man tut
 * Online: Es ist sehr bequem, siehe auch weiter oben: Proton Pass, Bitwarden (Vaultwarden) und 1Password, alle haben individuelle Stärken und Schwächen
+* Alle Passwörter sind nur durch ein MasterPasswort gesicher: Das ist ein Nachteil
 
 # Wie fange ich an?
 * Erste Schritte
