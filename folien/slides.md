@@ -24,7 +24,7 @@ Passwörter spielen in unserem digitalen Leben eine wichtige Rolle
 * Meine Frau hatte Post von Ikea und einer französischen Supermarktkette, dass es ein Leak gab: E-Mail und Passwort-Hashes wurden abgegriffen
 * Ich hatte auch Post bekommen, von mydealz, die benutzen denselben globalen Dienstleister wie Ikea. 
 
-Dass Angreifer Accountdaten, die sie erbeutet haben, auch bei anderen lukrativen Diensten durchprobieren ist kein Gerücht.
+Dass Angreifer Accountdaten, die sie erbeutet haben, auch bei anderen lukrativen Diensten durchprobieren, ist kein Gerücht.
 Aber auch mit einem sicheren Passwort sollte man sich nicht zu sicher fühlen
 
 Und das hat Folgen, wie man mit Passwörtern umgehen sollte.
@@ -42,7 +42,7 @@ layout: two-cols-title
 ::left::
 # Passwörter
 
-* Dient zum Nachweis der eigenen Identität
+* Dienen zum Nachweis der eigenen Identität
 * Passwörter sind geteilte Geheimnisse
 
 ::right::
@@ -74,6 +74,7 @@ Hashen:
 * Und der Fingerabdruck sollte pro Dienstleister unterschiedlich sein
 * Bei den ersten zwei Punkten kann man sich aber nicht sicher sein
 * Nicht alle Hash-Algorithmen sind langsam, bei denen von Passwörtern ist es aber wichtig, um Brute-Force-Angriffe zu erschweren
+* Eigentlich könnte man noch viel mehr erzählen: aber jetzt versteht man, wenn bei einem Leak "E-Mails und gehashte Passwörter" gestohlen wurden
 -->
 
 ---
@@ -83,7 +84,7 @@ Hashen:
 
 
 * Ein Passwort darf nicht erratbar sein - Geburtsdaten, Fußballverein, eigener Name
-* Zeichenlänge - Die Empfehlungen variieren, aber "je länger desto besser"
+* Zeichenlänge - Die Empfehlungen variieren, aber "je länger, desto besser"
 * Länge wichtiger als Komplexität: Wichtig auch beim Eintippen
 * Kein Standardpasswort für alle Services
 * Regelmäßiger Passwortwechsel wird nicht mehr empfohlen
@@ -97,7 +98,7 @@ Die Anforderungen an Passwörter haben sich im Laufe der Zeit immer wieder geän
 Änderungen: Neue Bedrohungslage oder man hat dazugelernt,
 Es kann also sein, dass alte Regeln obsolet sind
 
-Empfehlungen: NIST vs BSI bei Verwendung von Zahlen und Sonderzeichen
+Empfehlungen: NIST vs. BSI bei Verwendung von Zahlen und Sonderzeichen
 
 Erratbar kann bedeuten: Geburtsdaten, Fußballverein, eigener Name
 
@@ -125,7 +126,7 @@ Scrambler-Copy-Confused-Handclap-Clavicle
 * Alternative zu Passwörtern
 * Einprägsamer
 * Länger
-* Darf nicht erratbar sein: "Wann werden die Lilien wieder in der ersten Liga spielen"
+* Darf nicht erratbar sein: "Hinter_eines_Baumes_Rinde" ist keine gute Passphrase
 
 
 
@@ -142,7 +143,9 @@ layout: top-title
 Zwei festgelegte Authentisierungsmittel unterschiedlicher Kategorie werden abgefragt
 
 ## Passkey
-Elektronischer Schlüssel
+* Elektronischer Schlüssel, der besonders gesichert gespeichert wird
+* *Wichtig:* Der Schlüssel weiß, für welchen Dienst er da ist
+* Benutzung erfolgt fast automatisch
 
 ## TOTP: Time-based one-time password
 * Einmalpasswort
@@ -153,13 +156,17 @@ Elektronischer Schlüssel
 Die Kategorien haben wir eben kennengelernt: Besitz, Wissen, Nutzer selber. Zum Beispiel Passwort und Bestätigungs-E-Mails
 Bei Banken Pflicht
 
-Falls Passwort geklaut wurde, fehlt dem Dieb eventuell das zweite Authentisierungsmittel
+Falls das Passwort geklaut wurde, fehlt dem Dieb eventuell das zweite Authentisierungsmittel
 
 2FA wird ausgehebelt, wenn alle Methoden mit dem Handy verknüpft sind: TOTP, E-Mail, Passkey
 
 Passkey: Beim Passwort kennen zwei das Geheimnis und man muss es eintippen 
 
-Bei Passkey liegt der Schlüssel elektronisch gesichert auf dem Handy oder im Passwortmanager. Wir kriegen ihn nie zu sehen, auch das Authentifizieren passiert automatisch.
+Bei Passkey liegt der Schlüssel elektronisch gesichert auf dem Handy oder im Passwortmanager. Wir kriegen ihn nie zu sehen, auch das Authentifizieren passiert automatisch. Hier wird auf jeden Fall ein Manager gebraucht, der die Schlüssel verwaltet
+
+Der Schlüssel weiß, für welchen Dienst er da ist: Das erschwert Phishing!
+
+fast automatisch: Man muss auf einen Knopf drücken, aber kein Passwort eintippen
 
 TOTP: Einmalpasswörter, man tauscht vorher aus, wie diese erzeugt werden
 -->
@@ -204,9 +211,9 @@ Features: Passwort-Checker, Passwortgenerator
 
 Die meisten Ökosysteme bringen einen Passwortmanager mit.
 
-Ein Wechsel ist aber möglich, dadurch dass andere Anbieter Import-Funktionen anbieten. Ob Passkeys und TOTP migriert werden können ist schwierig. Und immerhin hat man schon mal seine Passwörter zentral gespeichert.
+Ein Wechsel ist aber möglich, dadurch dass andere Anbieter Import-Funktionen anbieten. Ob Passkeys und TOTP migriert werden können, ist schwierig. Und immerhin hat man schon mal seine Passwörter zentral gespeichert.
 
-Zero-Knowledge: 
+Zero-Knowledge: Anbieter kann selber nicht auf deine Daten zugreifen
 
 
 Kompromiss aus Sicherheit und Komfort
@@ -228,7 +235,7 @@ layout: two-cols-title
 * Browser-Plugin
 * Autofill unter Android durch KeePassDX
 * Sehr flexibel nutzbar
-* Sehr viele Features: Passkey, TOTP, Passwortgenerator, Flags, SSH-Agent u. v. m.
+* Sehr viele Features: Passkey, Passwortgenerator, Passwort-Checker u. v. m.
 * Open Source
 ::right::
 # Contra
@@ -242,12 +249,14 @@ Es gibt ein paar Nischen, wo dieses Programm wahrscheinlich erste Wahl ist
 -->
 ---
 
- Demo: KeePassXC
+# Demo: KeePassXC
 
 <!--
-Passwortgenerator
-Passwort-Checker
-Eintrag einfügen
+Folgendes zeigen:
+
+* Passwortgenerator
+* Passwort-Checker
+* Eintrag einfügen
 
 -->
 ---
@@ -260,15 +269,20 @@ layout: two-cols-title
 * Annähernd Feature-Gleichstand
 * Beide nutzen Freemium-Modelle
 * Beide bieten Notfallzugriff und Family-Sharing an
+* Nicht nur für Passwörter nutzbar
 
 ::left::
 Bitwarden
 * Server zum Selbsthosten
+* Amerikanische Firma
+* Wahlweise europäischer Serverstandort 
 ::right::
 Proton Pass
 * Teil eines Ökosystems
 * Etwas datensparsamer
 * Europäischer Firmen- und Serverstandort
+* Usability ist verbesserungswürdig
+
 
 ::default::
 * Beide Lösungen haben ihre Vor- und Nachteile
@@ -314,7 +328,7 @@ Manchmal sind Details wichtig
 <!--
 Hinter vielen Passwortmanagern stecken Firmen: Trotzdem veröffentlichen sie den Sourcecode:
 Was bringt uns das:
-* Audits: Man vergewissert sich selber, dass ein Passwortmanager sicher ist und verifiziert Fehler.
+* Audits: Man vergewissert sich selber, dass ein Passwortmanager sicher ist, und verifiziert Fehler.
 * Fork und Weiterführung: Wenn ein Projekt sich in eine Richtung entwickelt, die unvorteilhaft für einen ist, kann man das Projekt kopieren und mit Gleichgesinnten weiterführen: Das kommt oft vor, z. B. OpenBao und oft geht es bei einem Fork ruppig zu
 * Das geht aber nur bei einer geeigneten Open-Source-Lizenz
 * Die Lizenz beschreibt, was man mit dem Sourcecode machen darf und da gibt es sehr viele Varianten.
@@ -327,36 +341,62 @@ Da der Client aber die Ver- und Entschlüsselung macht, ist das trotzdem sehr hi
 -->
 ---
 
-# Demo Proton Pass
+# Demo: Proton Pass
+
+<!--
+Erwähnen: Ich selber nutze Proton
+
+Folgendes zeigen:
+* Baumstruktur zeigen
+* Eintrag einfügen
+* Passwortgenerator
+* URL-Eintrag zeigen
+* Passwort-Checker
+-->
 
 ---
 
-# Anmerkungen 
+# Anmerkungen
 
-
+* Die eigenen Passwörter sind nur durch ein Masterpasswort und 2FA geschützt
+* Backupmöglichkeiten und Recovery prüfen und nutzen
+* Kein hundertprozentiger Schutz: Social Engineering oder Trojaner umgehen das Passwortproblem
 
 <!--
-Die eigenen Passwörter sind nur durch ein Masterpasswort und 2FA geschützt: Da sollte man sorgfältig sein und es sichern und die Wiederherstellungsmöglichkeiten prüfen
-Die Backupmöglichkeiten sollte man prüfen und nutzen
+Die eigenen Passwörter sind nur durch ein Masterpasswort und 2FA geschützt: Da sollte man sorgfältig sein
 
-Auch wenn die Verschlüsselung der Passwortmanager sicher ist: Sie schützt nicht vor Angriffen wie: Social Engineering oder Trojanern, die den Rechner übernehmen
+Passwort sichern
+Wiederherstellungsmöglichkeiten prüfen
+Die Backupmöglichkeiten sollte man prüfen und nutzen
+Die Regeln gelten natürlich auch für andere Dienste, wie E-Mail und Bankkonten
+
+Auch wenn die Verschlüsselung der Passwortmanager sicher ist: Das wissen auch Hacker, die versuchen, das Problem zu umgehen
+Bei Proton: Da sind gut gemachte Phishing-Mails im Umlauf: Quelle https://proton.me/de/blog/can-phishing-attacks-fool-you
+
 Wenn diese Hürde genommen ist, hat ein Hacker Zugriff auf alle Passwörter
 
+Manche Angriffe nutzen Passwortmanager aus: deswegen tragen Passwortmanager Login-Daten nicht vollautomatisch ein
 -->
 
 ---
 
 # Wie fange ich an?
 
- * Manager auswählen (s. o.)
+ * Manager auswählen und ausprobieren (s. o.)
  * Langes, einmaliges Masterpasswort setzen und 2FA nutzen
  * Zugang für den Notfall sicher ablegen
  * Backupmöglichkeiten prüfen und ausprobieren
  * E-Mail-Konto zuerst umstellen, dann Banken, Versicherungen und Shops
+ * Dabei aufräumen
  * Den Rest beim nächsten Login ändern 
 
 <!--
-Eventuell macht es Sinn auch mehrere Manager zu nutzen? KeePass und Bitwarden zum Beispiel
+Vorher: Was will man eigentlich? Was ist einem wichtig?
+Eventuell auch wechseln oder monatlich ein Abo abschließen
+User suchen die perfekte Lösung, die es nicht gibt
+Eventuell macht es Sinn, auch mehrere Manager zu nutzen? Hybridlösungen bieten sich da an, KeePass und Bitwarden zum Beispiel
+
+Aufräumen: Die Erben aufräumen
 
 -->
 
@@ -372,11 +412,29 @@ color: purple
 :: content ::
 Die Benutzung von Passwortmanagern hat Vor- und Nachteile.
 
-Ich denke, die Vorteile werden in den meisten Fällen überwiegen. 
+* Bedeutet Aufwand und eventuell Kosten
+* Kein hundertprozentiger Schutz
+* Alle Passwörter sind an einer Stelle und lassen sich bequem verwalten
+* Lange und sichere Passwörter für jeden Dienst ohne Passwortmanager nicht möglich
+
+Vorteile überwiegen
 <!--
 
+Trotz aller Nachteile: die Vorteile überwiegen so stark
 
 -->
+---
+
+# Bonusfolie: Mein Passwort- und Passwortmanager-Weg
+
+* Standardpasswort-Phase bis zur Übernahme meines Servers
+* Passwörter nach einem Schema: MeinPasswort2Dienstname3-
+* KeePass Classic
+* Zeit von https://haveibeenpwned.com/, Wechsel auf KeePassXC und Google Passwortmanager
+* Wechsel auf Passkey und Google Authenticator
+* YubiKey-Hardware-Stick (kurz)
+* Proton Pass und KeePassXC
+
 
 ---
 layout: two-cols-title
